@@ -94,11 +94,80 @@
 - 发送方：显示自己的消息在右侧，显示对方发送的消息在左侧
 - 接收方：显示对方发送的消息在左侧，自己发送的消息显示在右侧
 ---
-### 群聊
-> 指用户与用户之间多对多的聊天
-1. 交互：点击公共频道，自动加入群聊
-2. js逻辑：设置一个全局变量，凡是点击了公共频道的用户，其id都存储在该变量中
-3. 数据流转：发送消息给服务端，接收方就为存储群中的所有用户id的数组，服务端接收到消息转发给接收方，接收方接收到消息
-4. 界面变更
-- 发送方：显示自己的消息在右侧，显示对方发送的消息在左侧
-- 接收方：显示对方发送的消息在左侧，自己发送的消息显示在右侧
+
+### 公共聊天
+
+指用户与用户之间多对多的聊天，每个用户初始化时，默认加入公共聊天，当切换到与其他好友聊天时，公聊消息默认一直接收，可以在界面进行开关，打开或者关闭公共聊天消息 接收/发送 功能。
+
+#### 交互
+
+##### 公聊开关 交互
+
+- switch 组件
+- 当切换为开启时，后台接收最新的公聊消息
+- 当切换为关闭时，后台不接收最新的公聊消息，聊天列表界面被切换到公聊时，发送消息框为禁用状态
+
+
+##### 切换公聊/私聊交互
+
+公共聊天，界面上呈现为和【好友条目】一致。
+
+ - 当用户点击该条目时，聊天区域切换到公共聊天记录（输入框内容也切换）。
+ - 当用户点击其他的好友条目时，聊天区域切换回该用户的聊天记录（输入框内容也切换）。
+ - 当公共聊天，好友条目被点击，激活时，显示激活界面。
+
+#### 所有界面
+
+- 公共聊天开关 switch 组件
+- 好友（公共）条目，默认状态
+- 好友（公共）条目，激活状态
+- 聊天输入框，公聊条目激活下，switch开关关闭时，禁用状态
+
+#### JS逻辑
+
+- 渲染：根据 userProfile.enablePublic 设置 <switch /> 开关状态
+- 渲染：默认渲染聊天消息列表界面为公聊
+- 事件侦听： <switch /> onchange => setState( userProfile)  => makeSocketData( userprofile ) => socket.send
+ 
+> 每个渲染，可以认为是一个 render 函数， renderSwitch( userProfile ) ，但是在 react 中，可以简化为 setState，具体界面变化，由 react  中的 render(){ } 函数的具体逻辑
+
+````
+render(){
+  
+  const {userProfile} = this.state;
+  const {enablePublic} = userProfilel;
+
+  // 当前是公聊状态（根据摸着）
+  isPublicChat = true;
+  const disable_cls = isPublicChat && !enablePublic ? 'input-disabled' : '';
+  
+  return <div class="root">
+   {/*....*/}
+   <Switch enable={enablePublic} onChange={ ... } />
+   {/*....*/}
+   
+    <div class={`input ${disable_cls}`} contenteditable={!enablePublic & isPublicChat} ></div>
+   
+  </div>
+
+}
+````
+
+#### 数据流转
+
+- 初始化：加入聊天，获取 userProfile 对象
+- 本地更新：
+- 发送到远程服务器
+
+
+
+````
+// 用户个人资料对象
+
+userProfile = {
+   nick:'xxx',
+   uid : 'xx-xx-xx-xx',
+   ava : 'https://xxx.xxx',
+   userProfile : 
+}
+````
