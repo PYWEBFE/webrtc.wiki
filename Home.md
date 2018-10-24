@@ -131,7 +131,7 @@
  
 > 每个渲染，可以认为是一个 render 函数， renderSwitch( userProfile ) ，但是在 react 中，可以简化为 setState，具体界面变化，由 react  中的 render(){ } 函数的具体逻辑
 
-````
+````js
 render(){
   
   const {userProfile} = this.state;
@@ -161,7 +161,7 @@ render(){
 
 
 
-````
+````javascript
 // 用户个人资料对象
 
 userProfile = {
