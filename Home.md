@@ -168,6 +168,6 @@ userProfile = {
    nick:'xxx',
    uid : 'xx-xx-xx-xx',
    ava : 'https://xxx.xxx',
-   userProfile : 
+   enablePublic : 
 }
 ````
