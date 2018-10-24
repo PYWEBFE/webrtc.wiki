@@ -6,7 +6,7 @@
 主要支持一对一视频聊天、私聊和一对多的群聊
 
 ## 基本界面模块
-![](https://github.com/PYWEBFE/webrtc/basic.jpeg)
+![](./basic.jpeg)
 ## 产品功能模块
 
 - 群聊
@@ -20,7 +20,7 @@
 
 ### 好友管理功能
 
-![](https://github.com/PYWEBFE/webrtc/friendList.jpg)
+![](./friendList.jpg)
 
 好友功能是指处理用户之间添加删除等类型的功能，一般有以下几个子功能
 
