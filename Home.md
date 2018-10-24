@@ -7,7 +7,7 @@
 
 ## 基本界面模块
 
-> 待补充……
+![](https://github.com/PYWEBFE/webrtc/basic.jpeg)
 
 ## 产品功能模块
 
@@ -22,7 +22,7 @@
 
 ### 好友管理功能
 
-> 基本交互界面待补充……
+![](https://github.com/PYWEBFE/webrtc/friendList.jpg)
 
 好友功能是干嘛干嘛的，一般有以下几个子功能
 
